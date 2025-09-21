@@ -28,6 +28,12 @@ mod types;
 mod util;
 mod visitors;
 
+
+#[derive(Debug, Default)]
+pub struct FastDtsOptions {
+    pub internal_annotations: Option<FxHashSet<BytePos>>,
+}
+
 /// TypeScript Isolated Declaration support.
 ///
 /// ---
@@ -45,18 +51,11 @@ pub struct FastDts {
     id_counter: u32,
     is_top_level: bool,
     used_refs: UsedRefs,
-    internal_annotations: Option<FxHashSet<BytePos>>,
+    options: FastDtsOptions,
 }
-
-#[derive(Debug, Default)]
-pub struct FastDtsOptions {
-    pub internal_annotations: Option<FxHashSet<BytePos>>,
-}
-
 /// Diagnostics
 impl FastDts {
     pub fn new(filename: Arc<FileName>, unresolved_mark: Mark, options: FastDtsOptions) -> Self {
-        let internal_annotations = options.internal_annotations;
         Self {
             filename,
             unresolved_mark,
@@ -64,7 +63,7 @@ impl FastDts {
             id_counter: 0,
             is_top_level: true,
             used_refs: UsedRefs::default(),
-            internal_annotations,
+            options,
         }
     }
 
@@ -96,7 +95,7 @@ impl FastDts {
         // 1. Analyze usage
         self.used_refs.extend(TypeUsageAnalyzer::analyze(
             items,
-            self.internal_annotations.as_ref(),
+            self.options.internal_annotations.as_ref(),
         ));
 
         // 2. Transform.
@@ -522,7 +521,7 @@ impl FastDts {
     }
 
     pub fn has_internal_annotation(&self, pos: BytePos) -> bool {
-        if let Some(internal_annotations) = &self.internal_annotations {
+        if let Some(internal_annotations) = &self.options.internal_annotations {
             return internal_annotations.contains(&pos);
         }
         false

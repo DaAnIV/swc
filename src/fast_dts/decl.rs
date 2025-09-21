@@ -102,7 +102,7 @@ impl FastDts {
                 }
             }
             Decl::TsInterface(ts_interface) => {
-                if let Some(internal_annotations) = self.internal_annotations.as_ref() {
+                if let Some(internal_annotations) = self.options.internal_annotations.as_ref() {
                     ts_interface.visit_mut_children_with(&mut InternalAnnotationTransformer::new(
                         internal_annotations,
                     ))
@@ -112,7 +112,7 @@ impl FastDts {
                 }
             }
             Decl::TsTypeAlias(ts_type_alias) => {
-                if let Some(internal_annotations) = self.internal_annotations.as_ref() {
+                if let Some(internal_annotations) = self.options.internal_annotations.as_ref() {
                     ts_type_alias.visit_mut_children_with(&mut InternalAnnotationTransformer::new(
                         internal_annotations,
                     ))
