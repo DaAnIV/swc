@@ -1,1 +1,0 @@
-//// [emitRestParametersFunctionExpressionES6.ts]

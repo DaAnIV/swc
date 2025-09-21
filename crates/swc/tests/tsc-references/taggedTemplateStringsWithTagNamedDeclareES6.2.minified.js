@@ -1,1 +1,0 @@
-//// [taggedTemplateStringsWithTagNamedDeclareES6.ts]
