@@ -38,6 +38,7 @@ fn fixture(input: PathBuf) {
             unresolved_mark,
             FastDtsOptions {
                 internal_annotations: Some(internal_annotations),
+                add_types_to_private_properties: false,
             },
         );
         let issues = checker.transform(&mut program);

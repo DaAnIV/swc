@@ -32,6 +32,7 @@ mod visitors;
 #[derive(Debug, Default)]
 pub struct FastDtsOptions {
     pub internal_annotations: Option<FxHashSet<BytePos>>,
+    pub add_types_to_private_properties: bool,
 }
 
 /// TypeScript Isolated Declaration support.

@@ -390,7 +390,7 @@ impl FastDts {
 
         let type_ann = if ts_param_prop
             .accessibility
-            .is_some_and(|accessibility| accessibility == Accessibility::Private)
+            .is_some_and(|accessibility| !self.options.add_types_to_private_properties && accessibility == Accessibility::Private)
         {
             None
         } else {
@@ -423,7 +423,7 @@ impl FastDts {
     }
 
     pub(crate) fn transform_class_property(&mut self, prop: &mut ClassProp) {
-        if prop.accessibility != Some(Accessibility::Private) {
+        if self.options.add_types_to_private_properties || prop.accessibility != Some(Accessibility::Private) {
             if prop.type_ann.is_none() {
                 if let Some(value) = prop.value.as_ref() {
                     if prop.readonly {
